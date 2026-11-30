@@ -79,7 +79,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
   ]
   const confirmNav = (e: React.MouseEvent) => { if (dirty && !confirm("Des modifications ne sont pas publiées. Quitter cette section quand même ?")) e.preventDefault() }
   return (
-    <div className="admin flex min-h-screen bg-muted/60">
+    <div className="admin flex min-h-[100dvh] bg-muted/60">
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-primary text-primary-foreground transition-transform lg:static lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`} aria-label="Menu latéral">
         <div className="flex h-16 items-center justify-between px-5"><img src="/brand/logo-horizontal-inverse.webp" alt="Sao Tech Agency" className="h-10 w-auto" /><button className="rounded-lg p-2 hover:bg-white/10 lg:hidden" aria-label="Fermer le menu" onClick={() => setOpen(false)}><X className="h-5 w-5" /></button></div>
         <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
@@ -93,21 +93,21 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
       </aside>
       {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setOpen(false)} aria-hidden />}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-card/95 px-4 backdrop-blur sm:px-6">
-          <button className="rounded-lg p-2 hover:bg-muted lg:hidden" aria-label="Ouvrir le menu" onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></button>
-          <h1 className="min-w-0 flex-1 truncate text-lg sm:text-xl">{title}</h1>
-          {isEdit && <div role="group" aria-label="Langue du contenu" className="hidden overflow-hidden rounded-lg border text-sm font-semibold sm:flex">{(["fr", "en"] as const).map((l) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`px-3 py-2 ${lang === l ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{l === "fr" ? "Français" : "English"}</button>)}</div>}
+        <header className="sticky top-0 z-20 flex min-h-14 items-center gap-2 border-b bg-card/95 px-3 pt-[env(safe-area-inset-top)] backdrop-blur sm:min-h-16 sm:gap-3 sm:px-6">
+          <h1 className="min-w-0 flex-1 truncate text-base sm:text-xl">{title}</h1>
+          {isEdit && <div role="group" aria-label="Langue du contenu" className="flex overflow-hidden rounded-lg border text-xs font-semibold sm:text-sm">{(["fr", "en"] as const).map((l) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`px-2.5 py-2 sm:px-3 ${lang === l ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{l === "fr" ? "FR" : "EN"}</button>)}</div>}
           {isEdit && <div className="flex items-center gap-2">
             {dirty && <Button variant="outline" className="h-10 px-3" onClick={() => setC(JSON.parse(saved.current))} aria-label="Annuler les modifications"><Undo2 className="h-4 w-4" /><span className="hidden sm:inline">Annuler</span></Button>}
             <Button variant="accent" className="h-10" disabled={!dirty} onClick={publish}><Save className="h-4 w-4" /><span className="hidden sm:inline">Publier</span>{dirty && <span className="h-2 w-2 rounded-full bg-amber-300" aria-label="Modifications non publiées" />}</Button></div>}
           <a href="#/demandes" className="relative rounded-full p-2 hover:bg-muted" aria-label={`${newCount} nouvelle(s) demande(s)`}><Bell className="h-5 w-5" />{newCount > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-white">{newCount}</span>}</a>
-          <div className="flex items-center gap-2 border-l pl-3">
+          <a href="#/parametres" className="sm:hidden" aria-label="Compte et notifications">{user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 rounded-full" /> : <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{(user.name || user.email)[0].toUpperCase()}</span>}</a>
+          <div className="hidden items-center gap-2 border-l pl-3 sm:flex">
             {user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-9 w-9 rounded-full" /> : <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{(user.name || user.email)[0].toUpperCase()}</span>}
             <div className="hidden min-w-0 md:block"><p className="max-w-[160px] truncate text-sm font-semibold leading-tight">{user.name || user.email}</p><p className="max-w-[160px] truncate text-xs text-muted-foreground">{user.email}</p></div>
             <button className="rounded-lg p-2 hover:bg-muted" aria-label="Se déconnecter" onClick={onLogout}><LogOut className="h-5 w-5" /></button>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">
+        <main className="mx-auto w-full max-w-6xl flex-1 p-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:p-6 lg:pb-6">
           {route === "" && <Dashboard />}
           {sec === "demandes" && <Requests onChange={poll} />}
           {isEdit && (tree ? <>{lang === "en" && <p className="mb-4 rounded-xl border border-accent/40 bg-accent/10 p-3 text-sm">Vous modifiez la <strong>version anglaise</strong>, affichée aux visiteurs qui choisissent English. Les réglages et les réseaux sociaux restent communs.</p>}<Editor k={key} c={tree} setC={setTree} lang={lang} /></> : <p className="text-muted-foreground">Chargement…</p>)}
@@ -116,7 +116,18 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
           {route !== "" && !["demandes", "medias", "parametres"].includes(sec) && !isEdit && <p>Page introuvable. <a className="font-semibold text-accent" href="#/">Retour au tableau de bord</a></p>}
         </main>
       </div>
-      {toast && <div role="status" className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-2xl" onAnimationEnd={() => {}}>{toast}<button className="ml-3 underline" onClick={() => setToast("")}>OK</button></div>}
+      <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
+        <ul className="grid grid-cols-5">
+          {([["", "Accueil", LayoutDashboard], ["demandes", "Demandes", Inbox], ["c", "Contenu", Layers], ["medias", "Médias", Img], ["parametres", "Compte", Settings2]] as [string, string, any][]).map(([r, l, I]) => {
+            const on = r === "c" ? isEdit : route === r
+            const inner = <><span className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-colors ${on ? "bg-accent/15 text-accent" : "text-muted-foreground"}`}><I className="h-[22px] w-[22px]" />{r === "demandes" && newCount > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">{newCount}</span>}</span><span className={`text-[11px] font-semibold ${on ? "text-accent" : "text-muted-foreground"}`}>{l}</span></>
+            return <li key={r}>{r === "c"
+              ? <button type="button" onClick={() => setOpen(true)} aria-current={on ? "page" : undefined} className="flex min-h-[60px] w-full flex-col items-center justify-center gap-0.5 active:bg-muted">{inner}</button>
+              : <a href={`#/${r}`} onClick={confirmNav} aria-current={on ? "page" : undefined} className="flex min-h-[60px] flex-col items-center justify-center gap-0.5 active:bg-muted">{inner}</a>}</li>
+          })}
+        </ul>
+      </nav>
+      {toast && <div role="status" className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 rounded-full bg-primary px-5 py-3 lg:bottom-4 text-sm font-semibold text-primary-foreground shadow-2xl" onAnimationEnd={() => {}}>{toast}<button className="ml-3 underline" onClick={() => setToast("")}>OK</button></div>}
     </div>
   )
 }

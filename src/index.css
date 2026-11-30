@@ -31,3 +31,9 @@
 
 /* Espace d'administration : titres en Montserrat (lisibilité tableau de bord) */
 .admin h1, .admin h2, .admin h3, .admin .font-display { font-family: "Montserrat", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Administration sur mobile : comportement d'application (pas de zoom à la saisie, pas de surlignage, touches confortables) */
+.admin { -webkit-tap-highlight-color: transparent; }
+.admin button, .admin a, .admin summary { touch-action: manipulation; }
+.admin nav button, .admin nav a { -webkit-user-select: none; user-select: none; }
+@media (max-width: 640px) { .admin input, .admin textarea, .admin select { font-size: 16px; } }

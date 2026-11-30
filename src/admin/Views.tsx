@@ -23,8 +23,8 @@ export function Dashboard() {
   const tiles = [[Inbox, "Nouvelles demandes", s.new, "from-accent to-emerald-700"], [FileText, "Devis", s.devis, "from-sky-500 to-sky-700"], [Handshake, "Partenariats", s.partenariat, "from-indigo-500 to-indigo-700"], [Package, "Liste d'attente produits", s.produit, "from-amber-500 to-amber-700"], [Mail, "Messages de contact", s.contact, "from-slate-500 to-slate-700"], [Users, "Abonnés newsletter", s.newsletter ?? 0, "from-rose-500 to-rose-700"]] as const
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {tiles.map(([I, l, n, g]) => <Card key={l} className="flex items-center gap-4"><span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${g} text-white shadow-lg`}><I className="h-6 w-6" /></span><div><p className="text-3xl font-extrabold">{n}</p><p className="text-sm text-muted-foreground">{l}</p></div></Card>)}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+        {tiles.map(([I, l, n, g]) => <Card key={l} className="flex flex-col items-start gap-3 !p-4 sm:flex-row sm:items-center sm:gap-4 sm:!p-5"><span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${g} text-white shadow-lg sm:h-14 sm:w-14`}><I className="h-5 w-5 sm:h-6 sm:w-6" /></span><div className="min-w-0"><p className="text-3xl font-extrabold leading-none sm:text-3xl">{n}</p><p className="mt-1 text-xs leading-tight text-muted-foreground sm:text-sm">{l}</p></div></Card>)}
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Card>
@@ -35,9 +35,9 @@ export function Dashboard() {
         </Card>
         <Card>
           <div className="flex items-center justify-between"><h2 className="text-base font-bold">Dernières demandes</h2><a href="#/demandes" className="text-sm font-semibold text-accent hover:underline">Tout voir</a></div>
-          <ul className="mt-4 divide-y">
-            {s.last.length === 0 && <li className="py-6 text-center text-sm text-muted-foreground">Aucune demande pour l'instant.</li>}
-            {s.last.map((r: any) => <li key={r.id}><a href="#/demandes" className="flex items-center justify-between gap-3 py-3"><span className="min-w-0"><span className="block truncate font-semibold">{r.name}</span><span className="text-xs text-muted-foreground">{when(r.created_at)}</span></span><span className="flex items-center gap-2"><Badge t={r.type} />{r.status === "new" && <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-label="Nouvelle" />}</span></a></li>)}
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:block sm:divide-y sm:gap-0">
+            {s.last.length === 0 && <li className="col-span-2 py-6 text-center text-sm text-muted-foreground">Aucune demande pour l'instant.</li>}
+            {s.last.map((r: any) => <li key={r.id} className="relative"><a href="#/demandes" className="flex h-full flex-col gap-2 rounded-xl border bg-card p-3 active:bg-muted sm:flex-row sm:items-center sm:justify-between sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-3"><span className="min-w-0"><span className="block truncate text-sm font-semibold sm:text-base">{r.name}</span><span className="text-[11px] text-muted-foreground sm:text-xs">{when(r.created_at)}</span></span><span className="flex items-center gap-2"><Badge t={r.type} />{r.status === "new" && <span className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-accent sm:static" aria-label="Nouvelle" />}</span></a></li>)}
           </ul>
         </Card>
       </div>
@@ -51,11 +51,11 @@ export function Requests({ onChange }: { onChange: () => void }) {
   useEffect(() => { load() }, [type, status])
   const upd = async (id: number, data: any) => { await api("admin.php?a=request_update", { id, ...data }); await load(); onChange() }
   const del = async (id: number) => { if (confirm("Supprimer définitivement cette demande ?")) { await api("admin.php?a=request_delete", { id }); await load(); onChange() } }
-  const pill = (v: string, cur: string, set: (s: string) => void, l: string) => <button key={v} onClick={() => set(v)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${cur === v ? "bg-primary text-primary-foreground" : "bg-card border hover:bg-muted"}`}>{l}</button>
+  const pill = (v: string, cur: string, set: (s: string) => void, l: string) => <button key={v} onClick={() => set(v)} className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${cur === v ? "bg-primary text-primary-foreground" : "bg-card border hover:bg-muted"}`}>{l}</button>
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">{pill("", type, setType, "Tous types")}{Object.entries(TYPES).map(([k, v]) => pill(k, type, setType, v.l))}</div>
-      <div className="flex flex-wrap gap-2">{pill("", status, setStatus, "Tous statuts")}{Object.entries(ST).map(([k, l]) => pill(k, status, setStatus, l))}</div>
+      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">{pill("", type, setType, "Tous types")}{Object.entries(TYPES).map(([k, v]) => pill(k, type, setType, v.l))}</div>
+      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">{pill("", status, setStatus, "Tous statuts")}{Object.entries(ST).map(([k, l]) => pill(k, status, setStatus, l))}</div>
       {type === "newsletter" && items.length > 0 && <Card className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground">{items.length} abonné(s). Exportez la liste pour l'utiliser dans votre outil d'envoi d'emails (Brevo, Mailchimp, votre messagerie…).</p><Button variant="accent" onClick={() => { const csv = "email,date_inscription\n" + items.map((r) => `${r.email},${r.created_at}`).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" })); a.download = "abonnes-newsletter.csv"; a.click() }}><Download className="h-4 w-4" />Exporter les emails (CSV)</Button></Card>}
       {loading && <p className="text-muted-foreground">Chargement…</p>}
       {!loading && items.length === 0 && <Card className="py-12 text-center text-muted-foreground"><Inbox className="mx-auto mb-3 h-10 w-10 opacity-40" />Aucune demande ne correspond.</Card>}

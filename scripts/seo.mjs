@@ -222,6 +222,7 @@ const headLinks = `
 `
 
 const shell = `
+<div style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden">
 <header>
   <nav aria-label="Menu principal">
     <a href="/">Accueil</a>
@@ -242,7 +243,8 @@ const shell = `
     <a href="/confidentialite" rel="privacy-policy">Privacy Policy / Politique de confidentialité</a>
     <a href="/cookies">Cookie Policy / Politique des cookies</a>
   </nav>
-</footer>`
+</footer>
+</div>`
 
 const h1s = {
   "/": content.slides[0].titre,
