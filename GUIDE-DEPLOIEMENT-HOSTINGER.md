@@ -50,11 +50,11 @@ Le site est déployé automatiquement depuis la branche `main` du dépôt GitHub
    - `https://www.saotechagency.com` (si vous utilisez le « www »)
 5. Validez et **copiez l'ID client** (il se termine par `.apps.googleusercontent.com`). Aucun secret n'est nécessaire.
 
-## Étape 5 — Créer le fichier de configuration (hors de `public_html`)
+## Étape 5 — Créer le fichier de configuration (à côté de `public_html`)
 
-1. Dans hPanel, ouvrez **Fichiers → Gestionnaire de fichiers**. Remontez à la **racine de votre compte** (le dossier qui contient `domains`), pas dans `public_html`.
-2. Créez un dossier nommé **`sta-data`** à cette racine.
-3. Dans `sta-data`, créez un fichier nommé exactement **`config.php`** avec ce contenu, en remplaçant les valeurs en majuscules :
+1. Dans hPanel, ouvrez **Fichiers → Gestionnaire de fichiers**. Vous arrivez sur le dossier de votre site, qui contient `public_html` et `hbuilds`. **Restez à ce niveau**, n'ouvrez pas `public_html`.
+2. Cliquez sur **New file** (menu de gauche), nommez le fichier exactement **`sta-config.php`** et validez. L'éditeur s'ouvre.
+3. Collez ce contenu, en remplaçant les valeurs en majuscules, puis enregistrez (icône de sauvegarde en haut à droite, ou Ctrl+S) :
 
 ```php
 <?php
@@ -73,16 +73,17 @@ return [
 ];
 ```
 
-4. Le serveur cherche ce fichier dans `sta-data/config.php`, puis dans `domains/saotechagency.com/sta-config.php`. Ne le placez jamais dans `public_html` : il serait supprimé au prochain déploiement.
-5. Ne partagez jamais ce fichier. Il n'existe que sur le serveur.
+4. Ce fichier est **à côté** de `public_html`, pas dedans : Hostinger remplace tout `public_html` à chaque déploiement, mais ne touche pas à ce niveau. Ne le placez jamais dans `public_html`.
+5. Le serveur cherche la configuration dans cet ordre : `sta-data/config.php` à la racine du compte (si votre hébergement le permet), puis `sta-config.php` à côté de `public_html`.
+6. Ne partagez jamais ce fichier. Il n'existe que sur le serveur.
 
 ## Étape 6 — Installer la base de données
 
 1. Ouvrez dans le navigateur : `https://saotechagency.com/api/install.php?token=VOTRE_install_token`
 2. Le message **« Installation terminée »** apparaît. Cette étape crée les tables (demandes, notifications, contenu, images), génère la clé des notifications et enregistre le contenu initial.
 3. Vérifiez dans **phpMyAdmin** que les tables `requests`, `push_subs`, `settings`, `content_versions` et `media` existent.
-4. **Ne supprimez pas `install.php`** : il est remis à chaque déploiement. Il reste protégé par votre jeton et par le verrou `sta-data/.installed`.
-5. Une installation déjà faite n'est pas à refaire : si la base existe déjà, il suffit de recréer `sta-data/config.php` avec les mêmes identifiants.
+4. **Ne supprimez pas `install.php`** : il est remis à chaque déploiement. Il reste protégé par votre jeton secret.
+5. Une installation déjà faite n'est pas à refaire : si la base existe déjà, il suffit de recréer `sta-config.php` avec les mêmes identifiants.
 
 ## Étape 7 — Première connexion et notifications
 
@@ -109,13 +110,13 @@ return [
 
 - **Modifier le contenu** (textes, offres, FAQ, carrousel, partenaires, produits, réseaux, liens, images) : tout se fait dans `/admin/`, section *Contenu du site*, puis bouton **Publier**. Le contenu est enregistré dans la base de données : la modification est visible immédiatement et survit aux déploiements.
 - **Historique** : *Notifications et compte* conserve les 30 dernières publications et permet de restaurer une version.
-- **Modifier le code ou le design** : envoyez les modifications sur la branche `main` de GitHub ; Hostinger recompile et redéploie tout seul. Vos données (base, configuration `sta-data`, images) ne sont pas touchées.
+- **Modifier le code ou le design** : envoyez les modifications sur la branche `main` de GitHub ; Hostinger recompile et redéploie tout seul. Vos données (base, configuration `sta-config.php`, images) ne sont pas touchées.
 
 ## Sauvegardes
 
 - *Fichiers → Sauvegardes* (hPanel) : activez les sauvegardes automatiques.
 - Exportez régulièrement la base : phpMyAdmin → *Exporter*.
-- Vos images et le contenu publié sont dans la base de données : l'export phpMyAdmin les contient. Gardez aussi une copie de `sta-data/config.php` dans un gestionnaire de mots de passe.
+- Vos images et le contenu publié sont dans la base de données : l'export phpMyAdmin les contient. Gardez aussi une copie de `sta-config.php` dans un gestionnaire de mots de passe.
 
 ## Dépannage
 
@@ -123,7 +124,7 @@ return [
 |---|---|
 | `/offres` renvoie une erreur 404 | `.htaccess` absent : activez les fichiers cachés et renvoyez-le |
 | Page blanche sur le site | Videz le cache du navigateur ; vérifiez que `assets/` est complet |
-| « config.php manquant » | `sta-data/config.php` absent ou mal placé (étape 5). Il doit être à la racine du compte, pas dans `public_html` |
+| « config.php manquant » | `sta-config.php` absent ou mal placé (étape 5). Il doit être à côté de `public_html`, pas dedans |
 | Erreur 500 sur `/api/` | PHP inférieur à 8.1, ou extension manquante (étape 2) |
 | Google : `origin_mismatch` | L'adresse du site n'est pas dans les *Origines JavaScript autorisées* (étape 4) |
 | « Ce compte Google n'est pas autorisé » | Ajoutez l'adresse dans `admin_emails` |

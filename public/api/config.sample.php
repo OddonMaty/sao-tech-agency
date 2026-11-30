@@ -1,6 +1,7 @@
 <?php
 // IMPORTANT : Hostinger remplace tout public_html à chaque déploiement. Placez la configuration HORS de public_html :
-// copiez ce fichier en /home/<votre compte>/sta-data/config.php (créez le dossier « sta-data »), puis remplissez les valeurs.
+// copiez ce fichier sous le nom « sta-config.php » dans le dossier de votre site, À CÔTÉ de public_html (pas dedans),
+// puis remplissez les valeurs.
 // Ne le mettez jamais dans Git.
 return [
   'db_host' => 'localhost',
