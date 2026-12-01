@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
-<script>try{var d=document.documentElement,s=sessionStorage;if(location.pathname!=="/"||s.getItem("sta-splash")||matchMedia("(prefers-reduced-motion: reduce)").matches||/bot|crawl|spider|lighthouse|pagespeed|google|bing|yandex|duckduck/i.test(navigator.userAgent)){d.className+=" no-splash"}else{s.setItem("sta-splash","1");var l=localStorage.getItem("sta_lang")||navigator.language||"fr";if(/^en/i.test(l))d.className+=" splash-en"}}catch(e){}</script>
+<script>try{var d=document.documentElement,s=sessionStorage;if(location.pathname!=="/"||s.getItem("sta-splash")||matchMedia("(prefers-reduced-motion: reduce)").matches||/bot|crawl|spider|lighthouse|pagespeed|google|bing|yandex|duckduck/i.test(navigator.userAgent)||/^https?:\/\/([a-z0-9-]+\.)*(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia|qwant)\./i.test(document.referrer||"")){d.className+=" no-splash"}else{s.setItem("sta-splash","1")}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sao Tech Agency | Agence digitale à Uvira (RDC)</title>
 <meta name="description" content="Sites web, applications, identité visuelle, marketing digital, réseaux et support technique à Uvira et dans toute la RDC. Devis rapide sur WhatsApp." />
@@ -30,54 +30,33 @@
 <link rel="alternate" hreflang="en" href="https://saotechagency.com/" />
 <link rel="alternate" hreflang="x-default" href="https://saotechagency.com/" />
 <style id="splash-css">
-#splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:#0b2b49;font-family:Montserrat,system-ui,"Segoe UI",Arial,sans-serif;color:#fff;animation:sp-curtain .7s cubic-bezier(.77,0,.18,1) 4.3s forwards}
+#splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#fff;animation:sp-out .5s ease 9.5s forwards}
 .no-splash #splash{display:none}
-#splash .sp-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(43,147,116,.30),transparent 58%);opacity:0;animation:sp-fade 1.6s ease-out .1s forwards,sp-pulse 3s ease-in-out 1.7s infinite}
-#splash .sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;animation:sp-leave .5s ease-in 4.2s forwards}
-#splash .sp-mark{width:clamp(96px,26vw,148px);height:auto;overflow:visible;animation:sp-pop .7s cubic-bezier(.2,.8,.2,1) 0s both}
-#splash .sp-box{fill:#2b9374;fill-opacity:0;stroke:#52cba3;stroke-width:5;stroke-dasharray:2200;stroke-dashoffset:2200;animation:sp-draw 1.3s cubic-bezier(.65,0,.35,1) .15s forwards,sp-fill 0.7s ease-out 1s forwards}
-#splash .sp-s{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:6;stroke-linejoin:round;stroke-dasharray:3000;stroke-dashoffset:3000;animation:sp-draw 1.2s cubic-bezier(.65,0,.35,1) 1.3s forwards,sp-fill .6s ease-out 2.2s forwards}
-#splash .sp-word{margin-top:clamp(18px,4vw,28px);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:sp-rise .9s cubic-bezier(.2,.8,.2,1) 2.6s forwards}
-#splash .sp-t1{font-size:clamp(28px,7.5vw,46px);font-weight:800;letter-spacing:.05em;line-height:1}
-#splash .sp-t2{font-size:clamp(12px,3vw,17px);font-weight:500;letter-spacing:.6em;margin-right:-.6em;color:#52cba3;animation:sp-track 1.2s ease-out 2.6s both}
-#splash .sp-tag{margin:clamp(20px,5vw,32px) 0 0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(13px,3.4vw,18px);font-weight:600;color:rgba(255,255,255,.88);min-height:1.6em}
-#splash .sp-tag span{opacity:0;transform:translateY(8px);animation:sp-up .6s ease-out forwards}
-#splash .sp-tag span:nth-child(1){animation-delay:3.2s}#splash .sp-tag span:nth-child(3){animation-delay:3.5s}#splash .sp-tag span:nth-child(5){animation-delay:3.8s}
-#splash .sp-tag i{width:5px;height:5px;border-radius:50%;background:#52cba3;opacity:0;animation:sp-fade .4s ease-out forwards}
-#splash .sp-tag i:nth-child(2){animation-delay:3.4s}#splash .sp-tag i:nth-child(4){animation-delay:3.7s}
-#splash .sp-en{display:none}.splash-en #splash .sp-fr{display:none}.splash-en #splash .sp-en{display:inline}
-#splash .sp-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
-#splash .sp-bar b{display:block;height:100%;background:linear-gradient(90deg,#2b9374,#52cba3);transform-origin:left;transform:scaleX(0);animation:sp-progress 4.3s linear forwards}
-#splash .sp-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);border-radius:999px;padding:8px 16px;font:600 13px Montserrat,system-ui,sans-serif;cursor:pointer;transition:background .2s}
-#splash .sp-skip:hover,#splash .sp-skip:focus-visible{background:rgba(255,255,255,.18);outline:none}
+#splash .sp-wrap{position:relative;width:clamp(210px,58vw,270px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+#splash .sp-logo{position:relative;width:62%;height:auto;opacity:0;animation:sp-in .6s ease-out .2s forwards}
+#splash .sp-ring{position:absolute;inset:0;width:100%;height:100%;animation:sp-spin 1.4s linear infinite}
+#splash .sp-track{fill:none;stroke:#e8eef0;stroke-width:1.4}
+#splash .sp-arc{fill:none;stroke:url(#sp-g);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100 202}
+#splash .sp-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));border:1px solid #cfd8dc;background:#fff;color:#5b6b75;border-radius:999px;padding:8px 16px;font:600 13px Montserrat,system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+#splash .sp-skip:hover,#splash .sp-skip:focus-visible{background:#f1f4f6;color:#0b2b49;outline:none}
 #splash.sp-skipped{animation:none;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
-@keyframes sp-draw{to{stroke-dashoffset:0}}
-@keyframes sp-fill{to{fill-opacity:1}}
-@keyframes sp-fade{to{opacity:1}}
-@keyframes sp-pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
-@keyframes sp-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes sp-up{to{opacity:1;transform:none}}
-@keyframes sp-track{from{letter-spacing:1.1em;opacity:0}to{letter-spacing:.6em;opacity:1}}
-@keyframes sp-pulse{0%,100%{opacity:.75}50%{opacity:1}}
-@keyframes sp-progress{to{transform:scaleX(1)}}
-@keyframes sp-leave{to{opacity:0;transform:scale(1.05)}}
-@keyframes sp-curtain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes sp-spin{to{transform:rotate(360deg)}}
+@keyframes sp-in{to{opacity:1}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
 <noscript><style>#splash{display:none!important}</style></noscript>
 </head>
 <body>
-<div id="splash" role="presentation" aria-label="Animation d'introduction">
-  <div class="sp-glow"></div>
-  <div class="sp-stage">
-    <svg class="sp-mark" viewBox="0 0 680 680" aria-hidden="true" focusable="false">
-      <rect class="sp-box" x="40" y="40" width="600" height="600" rx="125"/>
-      <path class="sp-s" d="M154 154L526 154L526 260L470 260L470 209L209 209L209 312L526 312L526 526L154 526L154 419L209 419L209 470L470 470L470 367L154 367Z"/>
+<div id="splash" role="status" aria-label="Chargement de Sao Tech Agency">
+  <div class="sp-wrap">
+    <svg class="sp-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="sp-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b9374"/><stop offset="1" stop-color="#52cba3"/></linearGradient></defs>
+      <circle class="sp-track" cx="50" cy="50" r="48"/>
+      <circle class="sp-arc" cx="50" cy="50" r="48"/>
     </svg>
-    <div class="sp-word" aria-hidden="true"><span class="sp-t1">SAO TECH</span><span class="sp-t2">AGENCY</span></div>
-    <p class="sp-tag" aria-hidden="true"><span><b class="sp-fr" style="font-weight:inherit">Créer</b><b class="sp-en" style="font-weight:inherit">Create</b></span><i></i><span><b class="sp-fr" style="font-weight:inherit">Construire</b><b class="sp-en" style="font-weight:inherit">Build</b></span><i></i><span><b class="sp-fr" style="font-weight:inherit">Connecter</b><b class="sp-en" style="font-weight:inherit">Connect</b></span></p>
+    <img class="sp-logo" src="/brand/logo-vertical-couleur.webp" alt="Sao Tech Agency" width="360" height="294" fetchpriority="high" decoding="async"/>
   </div>
-  <div class="sp-bar" aria-hidden="true"><b></b></div>
   <button class="sp-skip" type="button" aria-label="Passer l'animation d'introduction" onclick="document.getElementById('splash').classList.add('sp-skipped')">Passer ›</button>
 </div>
 <div id="root"></div><!--NOSCRIPT--><script type="module" src="/src/main.tsx"></script></body>
